@@ -33,11 +33,11 @@ The analysis uses a simulated, self-created dataset (explicitly permitted by the
 ```
 FUTURE_DS_03/
 ├── README.md                      # this file
-├── task03_funnel_analysis.py   # reproducible analysis script (generates data + charts + dashboard)
+├── task3_funnel_analysis.py   # reproducible analysis script (generates data + charts + dashboard)
 ├── data/
 │   └── marketing_funnel.csv                 # analysis dataset
 ├── notebooks/
-│   └── Task03_Funnel_Analysis.ipynb   # Jupyter notebook documenting the analysis
+│   └── Task3_Funnel_Analysis.ipynb   # Jupyter notebook documenting the analysis
 └── outputs/
     ├── dashboard.html             # client-ready HTML dashboard
     ├── kpi_summary.json           # headline KPIs (machine-readable)
@@ -49,7 +49,7 @@ FUTURE_DS_03/
 
 
 - **Total visitors:** 16,294 — 173 customers (**1.06% end-to-end conversion**).
-- **Total marketing cost:** ${summary['total_cost']:,.0f} — **total revenue:** ${summary['total_revenue']:,.0f} — **marketing ROI:** -91%.
+- **Total marketing cost:** $463,637 — **total revenue:** $42,359 — **marketing ROI:** -91%.
 - **Biggest drop-off stage:** Lead — the first stage to optimize.
 - **Best-converting channel:** Direct (1.35% visitor→customer).
 
@@ -71,12 +71,12 @@ FUTURE_DS_03/
 pip install pandas numpy matplotlib seaborn plotly jupyter nbformat openpyxl
 
 # 3. Run the analysis (regenerates the dataset, charts and dashboard)
-python task03_funnel_analysis.py
+python task3_funnel_analysis.py
 
 # 4. Open the client-ready dashboard
 #    outputs/dashboard.html
 # 5. Or explore the logic in the notebook
-#    notebooks/Task03_Funnel_Analysis.ipynb
+#    notebooks/Task3_Funnel_Analysis.ipynb
 ```
 
 ## 📣 Showcase your work
@@ -88,7 +88,3 @@ Per the internship guidelines:
 4. Tag and follow **Future Interns**: https://www.linkedin.com/company/future-interns/
 
 ---
-
-*Self-paced internship task. Dashboards/visualizations are optional but strongly recommended.
-Treat each task as if it were for a real client — focus on insights, not just charts.*
-
