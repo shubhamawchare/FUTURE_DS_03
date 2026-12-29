@@ -78,13 +78,3 @@ python task3_funnel_analysis.py
 # 5. Or explore the logic in the notebook
 #    notebooks/Task3_Funnel_Analysis.ipynb
 ```
-
-## 📣 Showcase your work
-
-Per the internship guidelines:
-1. Upload this project to a **public GitHub repository** named `FUTURE_DS_03`.
-2. Add proper documentation (this README), files, and dashboard links.
-3. Share a professional post on **LinkedIn** highlighting the problem, key insights, tools used and learnings.
-4. Tag and follow **Future Interns**: https://www.linkedin.com/company/future-interns/
-
----
