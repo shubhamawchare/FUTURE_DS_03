@@ -1,0 +1,21 @@
+{
+  "visitors": 16294,
+  "customers": 173,
+  "overall_conversion_rate": 1.06,
+  "total_cost": 463637.48,
+  "total_revenue": 42358.95,
+  "roi": -90.86,
+  "biggest_drop_stage": "Lead",
+  "best_channel": {
+    "Channel": "Direct",
+    "Sessions": 3100,
+    "Leads": 322,
+    "Customers": 42,
+    "Cost": 23287.49,
+    "Revenue": 10470.22,
+    "Lead_Conv_Rate": 10.39,
+    "Customer_Conv_Rate": 1.35,
+    "CAC": 554.46,
+    "ROAS": 0.45
+  }
+}

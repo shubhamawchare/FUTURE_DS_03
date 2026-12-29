@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task 3 - Marketing Funnel & Conversion Dashboard</title>
+<style>
+  body{font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif; margin:0; background:#f4f6f8; color:#222;}
+  .header{background:#2d5a27; color:#fff; padding:24px 32px;}
+  .header h1{margin:0; font-size:26px;}
+  .header p{margin:6px 0 0; opacity:0.9; font-size:14px;}
+  .container{max-width:1200px; margin:0 auto; padding:24px 32px;}
+  .kpi-row{display:flex; gap:16px; margin-bottom:26px; flex-wrap:wrap;}
+  .kpi{background:#fff; border:1px solid #e1e4e8; border-left:4px solid #2d5a27; border-radius:8px;
+        padding:16px 20px; flex:1; min-width:170px; box-shadow:0 2px 6px rgba(0,0,0,0.04);}
+  .kpi .v{font-size:26px; font-weight:700; color:#2d5a27;}
+  .kpi .l{font-size:13px; color:#666; text-transform:uppercase; letter-spacing:.5px; margin-top:4px;}
+  .chart-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px;}
+  .card{background:#fff; border:1px solid #e1e4e8; border-radius:8px; padding:16px; box-shadow:0 2px 6px rgba(0,0,0,0.04);}
+  .card h3{margin-top:0; font-size:15px; color:#2d5a27; border-bottom:2px solid #2d5a27; padding-bottom:6px;}
+  .insights{background:#fff; border:1px solid #e1e4e8; border-radius:8px; padding:20px; margin-top:26px; box-shadow:0 2px 6px rgba(0,0,0,0.04);}
+  .insights h2{font-size:17px; color:#2d5a27; margin-top:0;}
+  .insights ul{padding-left:20px;}
+  .insights li{margin-bottom:8px; line-height:1.5;}
+  .interactive{margin-top:14px;}
+  .muted{color:#666; font-size:13px;}
+  table{border-collapse:collapse; width:100%; font-size:13px; margin-top:8px;}
+  th,td{border:1px solid #ddd; padding:6px 8px; text-align:left;}
+  th{background:#f2f2f2;}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Task 3 — Marketing Funnel &amp; Conversion Analysis</h1>
+  <p>Future Interns · Data Science &amp; Analytics · Funnel performance dashboard</p>
+</div>
+<div class="container">
+  <div class="kpi-row">
+    <div class="kpi"><div class="v">16,294</div><div class="l">Total Visitors</div></div>
+    <div class="kpi"><div class="v">173</div><div class="l">Customers</div></div>
+    <div class="kpi"><div class="v">1.06%</div><div class="l">Overall Conv. Rate</div></div>
+    <div class="kpi"><div class="v">$463,637</div><div class="l">Total Marketing Cost</div></div>
+    <div class="kpi"><div class="v">$42,359</div><div class="l">Total Revenue</div></div>
+    <div class="kpi"><div class="v">-91%</div><div class="l">Marketing ROI</div></div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="card"><h3>Funnel Stages</h3><img src="funnel_stages.png" style="width:48%; margin:8px; border:1px solid #ddd; border-radius:6px;" alt="funnel_stages.png"></div>
+    <div class="card"><h3>Conversion by Channel</h3><img src="conv_by_channel.png" style="width:48%; margin:8px; border:1px solid #ddd; border-radius:6px;" alt="conv_by_channel.png"></div>
+    <div class="card"><h3>CAC by Channel</h3><img src="cac_by_channel.png" style="width:48%; margin:8px; border:1px solid #ddd; border-radius:6px;" alt="cac_by_channel.png"></div>
+    <div class="card"><h3>Revenue by Campaign</h3><img src="revenue_by_campaign.png" style="width:48%; margin:8px; border:1px solid #ddd; border-radius:6px;" alt="revenue_by_campaign.png"></div>
+    <div class="card"><h3>Conversion by Device</h3><img src="conv_by_device.png" style="width:48%; margin:8px; border:1px solid #ddd; border-radius:6px;" alt="conv_by_device.png"></div>
+  </div>
+
+  <div class="card interactive" style="grid-column:1/-1;">
+    <h3>Interactive Conversion Funnel (Plotly)</h3>
+    <iframe src="funnel_interactive.html" style="width:100%; height:420px; border:none; border-radius:6px;"></iframe>
+  </div>
+
+  <div class="insights">
+    <h2>Key Funnel Insights &amp; Recommendations</h2>
+    <ul>
+      <li><strong>Funnel:</strong> 16,294 visitors produced 173 customers — an end-to-end conversion rate of <b>1.06%</b>. The biggest drop-off is <b>Lead</b> (−14,634 users), which is the stage to optimize first.</li>
+      <li><strong>Channel quality:</strong> <b>Direct</b> converts visitors to customers at the highest rate (1.35%). Shift budget toward high-converting channels.</li>
+      <li><strong>Efficiency:</strong> <b>Paid Search</b> has the highest CAC ($8,624.49) — re-evaluate spend there if ROAS doesn't justify it.</li>
+      <li><strong>ROI:</strong> Marketing ROI is <b>-91%</b> ($42,359 revenue vs $463,637 cost).</li>
+      <li><strong>Recommendation:</strong> (1) Fix the largest drop-off stage with better landing-page messaging and retargeting; (2) reallocate budget from high-CAC/low-conv channels to Direct and Email/Referral; (3) add lead-scoring nurture flows to move MQL→SQL→Opportunity faster; (4) A/B test landing pages and checkout to lift the visitor→lead rate.</li>
+    </ul>
+    <h3 style="margin-top:16px; font-size:14px;">Channel Performance Table</h3>
+    <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Channel</th>
+      <th>Sessions</th>
+      <th>Leads</th>
+      <th>Customers</th>
+      <th>Cost</th>
+      <th>Revenue</th>
+      <th>Lead_Conv_Rate</th>
+      <th>Customer_Conv_Rate</th>
+      <th>CAC</th>
+      <th>ROAS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Direct</td>
+      <td>3100</td>
+      <td>322</td>
+      <td>42</td>
+      <td>23,287.49</td>
+      <td>10,470.22</td>
+      <td>10.39</td>
+      <td>1.35</td>
+      <td>554.46</td>
+      <td>0.45</td>
+    </tr>
+    <tr>
+      <td>Organic Search</td>
+      <td>4954</td>
+      <td>367</td>
+      <td>39</td>
+      <td>37,181.68</td>
+      <td>9,858.47</td>
+      <td>7.41</td>
+      <td>0.79</td>
+      <td>953.38</td>
+      <td>0.27</td>
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td>2398</td>
+      <td>301</td>
+      <td>24</td>
+      <td>32,353.34</td>
+      <td>6,012.84</td>
+      <td>12.55</td>
+      <td>1.00</td>
+      <td>1,348.06</td>
+      <td>0.19</td>
+    </tr>
+    <tr>
+      <td>Paid Search</td>
+      <td>4009</td>
+      <td>247</td>
+      <td>23</td>
+      <td>198,363.33</td>
+      <td>5,174.24</td>
+      <td>6.16</td>
+      <td>0.57</td>
+      <td>8,624.49</td>
+      <td>0.03</td>
+    </tr>
+    <tr>
+      <td>Paid Social</td>
+      <td>3512</td>
+      <td>159</td>
+      <td>23</td>
+      <td>149,191.32</td>
+      <td>5,397.37</td>
+      <td>4.53</td>
+      <td>0.65</td>
+      <td>6,486.58</td>
+      <td>0.04</td>
+    </tr>
+    <tr>
+      <td>Referral</td>
+      <td>2027</td>
+      <td>264</td>
+      <td>22</td>
+      <td>23,260.32</td>
+      <td>5,445.81</td>
+      <td>13.02</td>
+      <td>1.09</td>
+      <td>1,057.29</td>
+      <td>0.23</td>
+    </tr>
+  </tbody>
+</table>
+    <h3 style="margin-top:16px; font-size:14px;">Campaign Performance Table</h3>
+    <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Campaign</th>
+      <th>Sessions</th>
+      <th>Customers</th>
+      <th>Cost</th>
+      <th>Revenue</th>
+      <th>Conv_Rate</th>
+      <th>CAC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Spring Launch</td>
+      <td>3463</td>
+      <td>33</td>
+      <td>78,442.18</td>
+      <td>8,068.93</td>
+      <td>0.95</td>
+      <td>2,377.04</td>
+    </tr>
+    <tr>
+      <td>Back to School</td>
+      <td>3285</td>
+      <td>31</td>
+      <td>77,674.98</td>
+      <td>7,527.80</td>
+      <td>0.94</td>
+      <td>2,505.64</td>
+    </tr>
+    <tr>
+      <td>Holiday Promo</td>
+      <td>3279</td>
+      <td>31</td>
+      <td>74,560.57</td>
+      <td>7,385.62</td>
+      <td>0.95</td>
+      <td>2,405.18</td>
+    </tr>
+    <tr>
+      <td>Evergreen</td>
+      <td>3381</td>
+      <td>28</td>
+      <td>78,423.20</td>
+      <td>6,874.06</td>
+      <td>0.83</td>
+      <td>2,800.83</td>
+    </tr>
+    <tr>
+      <td>Summer Sale</td>
+      <td>3222</td>
+      <td>27</td>
+      <td>76,040.66</td>
+      <td>6,645.91</td>
+      <td>0.84</td>
+      <td>2,816.32</td>
+    </tr>
+    <tr>
+      <td>Product Launch</td>
+      <td>3370</td>
+      <td>23</td>
+      <td>78,495.89</td>
+      <td>5,856.63</td>
+      <td>0.68</td>
+      <td>3,412.86</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+  <p class="muted">Data: simulated marketing funnel (seeded, reproducible). Charts: Matplotlib + Plotly. Re-run <code>task3_funnel_analysis.py</code> to regenerate.</p>
+</div>
+</body>
+</html>
